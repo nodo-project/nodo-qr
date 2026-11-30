@@ -1,8 +1,8 @@
-// Nodo · redireccionador de QR dinámicos (Cloudflare Worker) · go.nodonfc.com
+// Nodo · redireccionador de QR dinámicos (Cloudflare Worker) · go.nodonfc.online
 //
 // Cómo funciona:
-//   QR impreso:  HTTPS://GO.NODONFC.COM/K3F9X        → lleva al destino de K3F9X
-//   Chip NFC:    https://go.nodonfc.com/K3F9X?n=1    → mismo destino (el ?n=1 es solo para estadísticas futuras)
+//   QR impreso:  HTTPS://GO.NODONFC.ONLINE/K3F9X        → lleva al destino de K3F9X
+//   Chip NFC:    https://go.nodonfc.online/K3F9X?n=1    → mismo destino (el ?n=1 es solo para estadísticas futuras)
 //
 // Los destinos se guardan en un espacio KV conectado al Worker con el nombre CODES:
 //   clave  = el código en mayúsculas, por ejemplo K3F9X
@@ -15,7 +15,7 @@ export default {
   async fetch(request, env) {
     const path = decodeURIComponent(new URL(request.url).pathname.slice(1));
 
-    // Para el monitoreo: go.nodonfc.com/health tiene que responder "ok"
+    // Para el monitoreo: go.nodonfc.online/health tiene que responder "ok"
     if (path === "health") return new Response("ok", { headers: { "Cache-Control": "no-store" } });
 
     if (!/^[A-Za-z0-9]{5}$/.test(path)) return pagina("Este código no existe", "Revisá el cartel o escribinos.", 404);
