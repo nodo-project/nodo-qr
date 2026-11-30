@@ -1,0 +1,9 @@
+{
+  "name": "nodo-qr",
+  "private": true,
+  "type": "module",
+  "description": "Redireccionador de QR dinámicos de Nodo (Cloudflare Worker)",
+  "scripts": {
+    "test": "node test/probar.mjs"
+  }
+}

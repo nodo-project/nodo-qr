@@ -1,0 +1,14 @@
+// Configuración del Worker para Cloudflare (Workers Builds la usa al publicar desde GitHub).
+{
+  "name": "nodo-go",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "kv_namespaces": [
+    // Crear el KV "CODES" en Cloudflare y pegar acá su ID antes de la primera publicación.
+    { "binding": "CODES", "id": "COMPLETAR_ID_DEL_KV" }
+  ],
+  "routes": [
+    { "pattern": "go.nodonfc.com", "custom_domain": true }
+  ],
+  "workers_dev": false
+}

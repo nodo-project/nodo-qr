@@ -1,0 +1,19 @@
+# Corre la prueba del redireccionador en cada pull request y en cada cambio en main.
+# La protección de main exige que esta prueba pase antes de poder unir un cambio.
+name: pruebas
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  probar:
+    name: probar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

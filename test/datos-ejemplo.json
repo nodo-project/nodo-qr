@@ -1,0 +1,6 @@
+[
+  { "key": "EJ234", "value": "{\"url\":\"https://example.com/instagram\",\"estado\":\"activo\"}" },
+  { "key": "EJ567", "value": "{\"url\":\"https://example.com/web\",\"estado\":\"activo\"}" },
+  { "key": "EJPAU", "value": "{\"url\":\"https://example.com/web\",\"estado\":\"pausado\"}" },
+  { "key": "EJSIN", "value": "{\"estado\":\"activo\"}" }
+]
