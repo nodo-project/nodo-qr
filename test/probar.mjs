@@ -21,7 +21,7 @@ const casos = [
 
 let fallas = 0;
 for (const [ruta, status, espera] of casos) {
-  const r = await worker.fetch(new Request("https://go.nodonfc.com" + ruta), env);
+  const r = await worker.fetch(new Request("https://go.nodonfc.online" + ruta), env);
   const cuerpo = r.status === 302 ? r.headers.get("location") : await r.text();
   const ok = r.status === status && cuerpo.includes(espera) && (r.status !== 302 || r.headers.get("cache-control").includes("no-store"));
   if (!ok) fallas++;

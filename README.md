@@ -2,9 +2,9 @@
 
 Recibe cada escaneo de QR y cada toque de NFC de los carteles de Nodo y lleva a la persona al destino actual del cartel.
 
-- **Dominio:** `go.nodonfc.com` (Cloudflare Worker `nodo-go`)
-- **QR impreso:** `HTTPS://GO.NODONFC.COM/K3F9X`
-- **Chip NFC:** `https://go.nodonfc.com/K3F9X?n=1`
+- **Dominio:** `go.nodonfc.online` (Cloudflare Worker `nodo-go`)
+- **QR impreso:** `HTTPS://GO.NODONFC.ONLINE/K3F9X`
+- **Chip NFC:** `https://go.nodonfc.online/K3F9X?n=1`
 
 > ⚠️ **Este repositorio maneja todos los carteles impresos.** Un error acá los deja sin funcionar a todos juntos. Por eso la rama `main` está protegida: ningún cambio entra sin un pull request aprobado por el otro socio y sin que pase la prueba automática.
 
@@ -50,7 +50,7 @@ Para **cambiar a dónde lleva un cartel**, se edita el valor de su código en el
 
 1. En Cloudflare, crear el KV `CODES` y copiar su **ID** en `wrangler.jsonc` (reemplazar `COMPLETAR_ID_DEL_KV`, con un pull request como cualquier cambio).
 2. En el Worker `nodo-go`: **Settings → Build → Connect** a este repositorio, rama `main`. Desde ahí, cada cambio aprobado en `main` se publica solo.
-3. Verificar que `https://go.nodonfc.com/health` responda `ok`.
+3. Verificar que `https://go.nodonfc.online/health` responda `ok`.
 
 ## Reglas
 
