@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-01",
   "kv_namespaces": [
     // Crear el KV "CODES" en Cloudflare y pegar acá su ID antes de la primera publicación.
-    { "binding": "CODES", "id": "COMPLETAR_ID_DEL_KV" }
+    { "binding": "CODES", "id": "e09cf929706b4e2b921181e8abe3e498" }
   ],
   "routes": [
     { "pattern": "go.nodonfc.online", "custom_domain": true }
