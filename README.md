@@ -13,6 +13,7 @@ Recibe cada escaneo de QR y cada toque de NFC de los carteles de Nodo y lleva a 
 | Archivo | Para qué |
 |---|---|
 | `src/index.js` | El redireccionador |
+| `src/pagina.js` | La página de links de cada local (`go.nodonfc.online/nombre-del-local`) |
 | `wrangler.jsonc` | La configuración del Worker para Cloudflare |
 | `test/probar.mjs` | Prueba con códigos de ejemplo (`npm test`) |
 | `test/datos-ejemplo.json` | Códigos **inventados** para la prueba; no existen en Cloudflare |
@@ -22,21 +23,27 @@ El repositorio es **público**: no tiene destinos de clientes ni claves. Los des
 
 ## Cómo funciona
 
-Los destinos están en un espacio KV de Cloudflare conectado con el nombre `CODES`:
+Usa tres cosas de Cloudflare: el KV `CODES` (destino de cada código), el KV `PAGINAS` (páginas de links) y la base D1 `nodo-panel` (solo para sumar aperturas). Si la base falla, los carteles siguen andando: solo se pierde esa cuenta.
+
+En `CODES`:
 
 - **clave:** el código en mayúsculas, por ejemplo `K3F9X`
 - **valor:** `{"url":"https://instagram.com/tulocal","estado":"activo"}`
+- **horario** (opcional): `{"dias":[1,2,3],"desde":"08:00","hasta":"12:00","url":"…"}`, otro destino en esos días y horas de Argentina
 - **estado:** `activo` (redirige) o `pausado` (muestra "Volvemos pronto")
 
 | Caso | Respuesta |
 |---|---|
 | Código activo con destino | 302 al destino, sin caché |
+| Código activo dentro de su horario | 302 al destino de ese horario |
+| `/nombre-del-local` | Su página de links |
+| `/nombre-del-local/boton` | Cuenta el clic y redirige al link de ese botón |
 | Código en pausa | Página "Volvemos pronto" |
 | Código sin destino | Página "Este cartel todavía no tiene destino" |
 | Código que no existe | Página amable, 404 |
 | `/health` | `ok` (para el monitoreo) |
 
-Para **cambiar a dónde lleva un cartel**, se edita el valor de su código en el KV (o, más adelante, desde el panel). Se aplica en menos de un minuto. Eso **no** pasa por este repositorio.
+Para **cambiar a dónde lleva un cartel**, se usa el panel (`panel.nodonfc.online`). No editar el KV a mano: el próximo cambio desde el panel lo pisa. Se aplica en menos de un minuto. Eso **no** pasa por este repositorio.
 
 ## Cómo hacer un cambio en el código
 
