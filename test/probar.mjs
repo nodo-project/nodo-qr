@@ -42,6 +42,10 @@ for (const [ruta, status, espera] of casos) {
   const r = await pedir(ruta), cuerpo = r.status === 302 ? r.headers.get("location") : await r.text();
   ver(r.status === status && cuerpo.includes(espera) && r.headers.get("cache-control").includes("no-store"), ruta.padEnd(18), r.status + (r.status === 302 ? " " + cuerpo : ""));
 }
+{ // un cartel sin link ofrece cargarlo desde el panel; un código que no existe, no
+  const sin = await (await pedir("/ejsin")).text(), no = await (await pedir("/ZZZZZ")).text();
+  ver(sin.includes("https://panel.nodonfc.online/#codigo=EJSIN") && !no.includes("panel.nodonfc.online"), "sin destino: botón para cargar el link");
+}
 { // las páginas de error también salen protegidas: no se pueden meter en un marco ni correr scripts
   const r = await pedir("/ZZZZZ"), csp = r.headers.get("content-security-policy") || "";
   ver(csp.includes("frame-ancestors 'none'") && csp.includes("default-src 'none'") && r.headers.get("x-content-type-options") === "nosniff", "cabeceras en la página de error");
