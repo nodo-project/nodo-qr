@@ -13,7 +13,7 @@
 // Las estadísticas se suman en la base D1 del panel (DB). Son solo conteos: no se guarda nada de las personas.
 // Si la base falla o no está, el cartel redirige igual.
 
-import { paginaDeLinks } from "./pagina.js";
+import { paginaDeLinks, CABECERAS } from "./pagina.js";
 
 const TEXTO_404 = ["Este código no existe", "Revisá el cartel o escribinos.", 404];
 
@@ -78,5 +78,5 @@ function pagina(titulo, texto, status) {
 <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0F172A;color:#F1F5F9;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px">
 <div><h1 style="font-size:26px;margin:0 0 10px">${titulo}</h1><p style="color:#CBD5E1;margin:0">${texto}</p>
 <p style="margin-top:28px;font-size:12px;letter-spacing:.3em;color:#38BDF8">NODO PROJECT</p></div></body></html>`;
-  return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  return new Response(html, { status, headers: CABECERAS });
 }

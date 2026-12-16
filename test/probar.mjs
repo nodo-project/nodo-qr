@@ -42,6 +42,10 @@ for (const [ruta, status, espera] of casos) {
   const r = await pedir(ruta), cuerpo = r.status === 302 ? r.headers.get("location") : await r.text();
   ver(r.status === status && cuerpo.includes(espera) && r.headers.get("cache-control").includes("no-store"), ruta.padEnd(18), r.status + (r.status === 302 ? " " + cuerpo : ""));
 }
+{ // las páginas de error también salen protegidas: no se pueden meter en un marco ni correr scripts
+  const r = await pedir("/ZZZZZ"), csp = r.headers.get("content-security-policy") || "";
+  ver(csp.includes("frame-ancestors 'none'") && csp.includes("default-src 'none'") && r.headers.get("x-content-type-options") === "nosniff", "cabeceras en la página de error");
+}
 ver((await (await pedir("/cafe-ejemplo")).text()).includes("<b>Ejemplo") === false, "la página no deja pasar HTML de los textos");
 
 // Estadísticas

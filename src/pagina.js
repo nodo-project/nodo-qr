@@ -21,6 +21,9 @@ const ICONOS = {
 };
 const COLOR = { wa: "#25D366", ig: "linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7)", tt: "#000", fb: "#1877F2", yt: "#E62117", gg: "#fff", map: "#34A853", menu: "#334155", web: "#475569", url: "#334155" };
 
+// Para todas las páginas HTML del Worker (links, errores, pausa): sin scripts, sin marcos, sin referer
+export const CABECERAS = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+
 export function paginaDeLinks(slug, p) {
   const t = TEMAS[p.tema] || TEMAS.noche, titulo = esc(p.titulo);
   const logo = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(p.logo || "") ? `<img src="${p.logo}" alt="">` : esc((String(p.titulo).match(/[\p{L}\d]+/gu) || ["N"]).slice(0, 2).map((x) => x[0].toUpperCase()).join(""));
@@ -36,5 +39,5 @@ nav a{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 14px
 .k{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff}.k svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.g{color:#4285F4;font-size:21px}
 footer{margin-top:auto;font-size:11px;letter-spacing:.18em;text-transform:uppercase}footer a{color:${t[2]};text-decoration:none}</style></head>
 <body><div class="logo">${logo}</div><h1>${titulo}</h1>${p.bio ? `<p>${esc(p.bio)}</p>` : ""}<nav aria-label="Links">${botones}</nav><footer><a href="https://wa.me/5491125793449?text=${encodeURIComponent("¡Hola! Vi un cartel de Nodo y quiero uno para mi local.")}" rel="noopener">Hecho con Nodo</a></footer></body></html>`;
-  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" } });
+  return new Response(html, { headers: CABECERAS });
 }
